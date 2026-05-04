@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>🌙 Grimoire de la Sorcière V3</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#05070d;
+  --panel:rgba(20,20,35,.68);
+  --card:rgba(255,255,255,.05);
+  --gold:#d4af37;
+  --gold-light:#ffe28c;
+  --text:#f7eed3;
+  --muted:#c8bb96;
+  --border:rgba(212,175,55,.22);
+  --danger:#ff6b6b;
+  --success:#8ce99a;
+  --shadow:0 10px 35px rgba(0,0,0,.35);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(65,50,110,.35), transparent 40%),
+    linear-gradient(to bottom, #05070d, #0b1020);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,.12) 1px, transparent 1px),
+    radial-gradient(circle at 70% 50%, rgba(255,255,255,.08) 1px, transparent 1px),
+    radial-gradient(circle at 40% 80%, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size:220px 220px;
+  animation:stars 90s linear infinite;
+  pointer-events:none;
+  z-index:-1;
+}
+
+@keyframes stars{
+  from{ transform:translateY(0); }
+  to{ transform:translateY(-300px); }
+}
+
+.app{
+  max-width:1450px;
+  margin:auto;
+  padding:24px;
+}
+
+.header{
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+  padding:60px 25px;
+  border-radius:32px;
+  background:var(--panel);
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:var(--shadow);
+  margin-bottom:25px;
+}
+
+.header::after{
+  content:"";
+  position:absolute;
+  width:400px;
+  height:400px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(212,175,55,.18), transparent 70%);
+  top:-150px;
+  right:-100px;
+}
+
+.header h1{
+  font-family:'Cinzel',serif;
+  font-size:3.4rem;
+  margin-bottom:14px;
+  color:var(--gold-light);
+}
+
+.header p{
+  color:var(--muted);
+  font-size:1.1rem;
+}
+
+.top-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-top:24px;
+  flex-wrap:wrap;
+}
+
+.moon-mini,
+.quote-box{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+  padding:14px 18px;
+  border-radius:18px;
+}
+
+.tabs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:25px 0;
+}
+
+.tab-btn{
+  border:none;
+  background:rgba(255,255,255,.05);
+  color:var(--text);
+  padding:14px 20px;
+  border-radius:999px;
+  cursor:pointer;
+  transition:.25s;
+  font-weight:600;
+  border:1px solid rgba(255,255,255,.08);
+}
+
+.tab-btn:hover,
+.tab-btn.active{
+  background:linear-gradient(135deg, var(--gold), #ffe998);
+  color:#111;
+  transform:translateY(-2px);
+  box-shadow:0 8px 25px rgba(212,175,55,.3);
+}
+
+.tab-content{
+  display:none;
+  animation:fade .4s ease;
+}
+
+.tab-content.active{
+  display:block;
+}
+
+@keyframes fade{
+  from{
+    opacity:0;
+    transform:translateY(10px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.panel{
+  background:var(--panel);
+  backdrop-filter:blur(18px);
+  border-radius:28px;
+  padding:28px;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+  margin-bottom:22px;
+}
+
+.panel h2{
+  font-family:'Cinzel',serif;
+  color:var(--gold-light);
+  margin-bottom:20px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:var(--card);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:24px;
+  padding:22px;
+  transition:.3s;
+  position:relative;
+  overflow:hidden;
+}
+
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(140deg, rgba(255,255,255,.03), transparent);
+  pointer-events:none;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 12px 30px rgba(0,0,0,.25);
+  border-color:rgba(212,175,55,.3);
+}
+
+.card h3{
+  margin-bottom:14px;
+}
+
+.energy-wrapper{
+  margin-top:20px;
+}
+
+.energy-bar{
+  width:100%;
+  height:18px;
+  background:rgba(255,255,255,.08);
+  border-radius:999px;
+  overflow:hidden;
+}
+
+.energy-fill{
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg,#d4af37,#fff3b0);
+  box-shadow:0 0 20px rgba(212,175,55,.5);
+  transition:width .6s ease;
+}
+
+button{
+  border:none;
+  background:linear-gradient(135deg, var(--gold), #ffe28c);
+  color:#111;
+  font-weight:700;
+  padding:13px 18px;
+  border-radius:18px;
+  cursor:pointer;
+  transition:.25s;
+}
+
+button:hover{
+  transform:scale(1.03);
+}
+
+button.secondary{
+  background:rgba(255,255,255,.08);
+  color:var(--text);
+}
+
+input,
+textarea,
+select{
+  width:100%;
+  margin-top:12px;
+  background:rgba(0,0,0,.25);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:18px;
+  padding:15px;
+  color:var(--text);
+  font-family:inherit;
+}
+
+textarea{
+  resize:vertical;
+}
+
+.oracle-card{
+  text-align:center;
+  min-height:260px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+.oracle-symbol{
+  font-size:5rem;
+  margin-bottom:12px;
+}
+
+.symbol-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(212,175,55,.12);
+  border:1px solid rgba(212,175,55,.35);
+  padding:10px 14px;
+  border-radius:999px;
+  margin:6px;
+}
+
+.journal-entry{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:20px;
+  padding:18px;
+  margin-bottom:16px;
+}
+
+.journal-actions{
+  display:flex;
+  gap:10px;
+  margin-top:15px;
+  flex-wrap:wrap;
+}
+
+.small{
+  opacity:.7;
+  margin-top:10px;
+  font-size:.9rem;
+}
+
+.badge{
+  display:inline-block;
+  padding:7px 12px;
+  border-radius:999px;
+  background:rgba(255,255,255,.08);
+  margin-top:10px;
+}
+
+footer{
+  text-align:center;
+  padding:40px 20px;
+  opacity:.6;
+}
+
+.toast{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  background:#111827;
+  border:1px solid rgba(255,255,255,.1);
+  padding:16px 18px;
+  border-radius:18px;
+  opacity:0;
+  transform:translateY(30px);
+  transition:.35s;
+  z-index:999;
+}
+
+.toast.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.progress-ring{
+  width:120px;
+  height:120px;
+  margin:auto;
+  position:relative;
+}
+
+.progress-ring svg{
+  transform:rotate(-90deg);
+}
+
+.progress-ring span{
+  position:absolute;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-weight:700;
+}
+
+.flex{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+@media(max-width:780px){
+  .header h1{
+    font-size:2.3rem;
+  }
+
+  .panel{
+    padding:22px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+<header class="header">
+  <h1>🌙 Grimoire de la Sorcière</h1>
+  <p>Sanctuaire mystique interactif • rêves • rituels • oracle • lune</p>
+
+  <div class="top-bar">
+    <div class="moon-mini" id="todayMoon"></div>
+    <div class="quote-box" id="mysticQuote"></div>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" data-tab="lune">🌕 Lune</button>
+  <button class="tab-btn" data-tab="oracle">🔮 Oracle</button>
+  <button class="tab-btn" data-tab="rituels">✨ Rituels</button>
+  <button class="tab-btn" data-tab="reves">🌌 Rêves</button>
+  <button class="tab-btn" data-tab="journal">📔 Journal</button>
+  <button class="tab-btn" data-tab="encyclo">📚 Encyclopédie</button>
+  <button class="tab-btn" data-tab="heures">⏰ Heures Magiques</button>
+
+</div>
+
+<!-- LUNE -->
+<div id="lune" class="tab-content active">
+
+  <div class="panel">
+    <h2>🌕 Énergie Lunaire</h2>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3 id="moonPhase">Chargement...</h3>
+        <p id="moonAdvice"></p>
+
+        <div class="energy-wrapper">
+          <div class="energy-bar">
+            <div class="energy-fill" id="moonEnergy"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🌙 Illumination</h3>
+
+        <div class="progress-ring">
+          <svg width="120" height="120">
+            <circle cx="60" cy="60" r="50" stroke="rgba(255,255,255,.1)" stroke-width="10" fill="none"></circle>
+            <circle id="progressCircle" cx="60" cy="60" r="50" stroke="#d4af37" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314"></circle>
+          </svg>
+          <span id="moonPercent">0%</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🕯️ Guidance du jour</h3>
+        <p id="dailyAdvice"></p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ORACLE -->
+<div id="oracle" class="tab-content">
+  <div class="panel">
+    <h2>🔮 Oracle Mystique</h2>
+
+    <div class="flex">
+      <button id="drawCard">Piocher une carte</button>
+      <button class="secondary" id="shuffleDeck">Mélanger le destin</button>
+    </div>
+
+    <div class="oracle-card card" id="oracleCard">
+      <div class="oracle-symbol">🌙</div>
+      <h3>Le voile est encore fermé...</h3>
+      <p class="small">Cliquez sur le bouton pour révéler votre guidance.</p>
+    </div>
+  </div>
+</div>
+
+<!-- RITUELS -->
+<div id="rituels" class="tab-content">
+  <div class="panel">
+    <h2>✨ Générateur de Rituel</h2>
+
+    <div class="grid">
+      <div>
+        <label>Intention</label>
+        <select id="ritualIntent">
+          <option value="protection">🛡️ Protection</option>
+          <option value="amour">❤️ Amour</option>
+          <option value="intuition">🔮 Intuition</option>
+          <option value="abondance">🌿 Abondance</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Élément</label>
+        <select id="ritualElement">
+          <option value="Eau">💧 Eau</option>
+          <option value="Feu">🔥 Feu</option>
+          <option value="Air">🌬️ Air</option>
+          <option value="Terre">🌱 Terre</option>
+        </select>
+      </div>
+    </div>
+
+    <button id="generateRitual" style="margin-top:20px;">Générer un rituel</button>
+
+    <div id="ritualResult" class="card" style="margin-top:20px;"></div>
+  </div>
+</div>
+
+<!-- REVES -->
+<div id="reves" class="tab-content">
+  <div class="panel">
+    <h2>🌌 Analyse de Rêves</h2>
+
+    <textarea id="dreamInput" rows="6" placeholder="Décrivez votre rêve..."></textarea>
+
+    <select id="dreamEmotion">
+      <option value="Joie">✨ Joie</option>
+      <option value="Peur">😨 Peur</option>
+      <option value="Sérénité">🕊️ Sérénité</option>
+      <option value="Mystère">🌙 Mystère</option>
+    </select>
+
+    <button id="analyzeDream">Interpréter le rêve</button>
+
+    <div id="dreamResult" class="card" style="margin-top:20px;"></div>
+  </div>
+</div>
+
+<!-- JOURNAL -->
+<div id="journal" class="tab-content">
+  <div class="panel">
+    <h2>📔 Journal Magique</h2>
+
+    <input type="text" id="journalSearch" placeholder="🔍 Rechercher dans le journal...">
+    <input type="text" id="entryTitle" placeholder="Titre de l'entrée">
+
+    <textarea id="entryContent" rows="6" placeholder="Écrivez votre entrée..."></textarea>
+
+    <div class="journal-actions">
+      <button id="saveEntry">Sauvegarder</button>
+      <button class="secondary" id="clearJournal">Effacer le journal</button>
+      <button class="secondary" id="exportJournal">Exporter JSON</button>
+    </div>
+
+    <div id="journalEntries" style="margin-top:25px;"></div>
+  </div>
+</div>
+
+<!-- ENCYCLO -->
+<div id="encyclo" class="tab-content">
+  <div class="panel">
+    <h2>📚 Encyclopédie Mystique</h2>
+
+    <input type="text" id="encyclopediaSearch" placeholder="🔍 Rechercher une plante, pierre ou symbole...">
+
+    <div class="grid" id="encyclopediaGrid" style="margin-top:20px;"></div>
+  </div>
+</div>
+
+<!-- HEURES -->
+<div id="heures" class="tab-content">
+  <div class="panel">
+    <h2>⏰ Heures Magiques</h2>
+
+    <div class="grid" id="HeuresGrid" style="margin-top:20px;"></div>
+  </div>
+</div>
+<footer>
+  🌙 Grimoire de la Sorcière V3 • Vivien 2026
+</footer>
+
+<div class="toast" id="toast"></div>
+
+</div>
+
+<script>
+// =======================
+// DONNÉES
+// =======================
+
+const moonAdvices={
+  "🌑 Nouvelle Lune":"Moment idéal pour poser vos intentions.",
+  "🌒 Premier Croissant":"Une nouvelle énergie commence à croître.",
+  "🌓 Premier Quartier":"Passez à l'action avec confiance.",
+  "🌔 Gibbeuse Croissante":"Votre intuition gagne en puissance.",
+  "🌕 Pleine Lune":"Rechargez vos cristaux et écoutez votre intuition.",
+  "🌖 Gibbeuse Décroissante":"Prenez du recul et observez les signes.",
+  "🌗 Dernier Quartier":"Il est temps de libérer l'ancien.",
+  "🌘 Dernier Croissant":"Préparez-vous à un renouveau spirituel."
+};
+
+const oracleDeck=[
+  {
+    emoji:"🌙",
+    name:"La Lune",
+    meaning:"Votre intuition révèle un chemin caché.",
+    aura:"Mystère"
+  },
+  {
+    emoji:"🪶",
+    name:"Le Corbeau",
+    meaning:"Une transformation importante approche.",
+    aura:"Transformation"
+  },
+  {
+    emoji:"🔥",
+    name:"La Flamme",
+    meaning:"Une énergie nouvelle cherche à émerger.",
+    aura:"Éveil"
+  },
+  {
+    emoji:"🌊",
+    name:"Les Eaux",
+    meaning:"Vos émotions portent un message profond.",
+    aura:"Émotions"
+  },
+  {
+    emoji:"⭐",
+    name:"L'Étoile",
+    meaning:"L'univers guide discrètement votre destinée.",
+    aura:"Espoir"
+  }
+];
+
+const encyclopedia=[
+  { name:"Lavande", emoji:"🌿", text:"Apaise l'esprit et favorise les rêves paisibles." },
+  { name:"Quartz Rose", emoji:"💗", text:"Pierre d'amour et de compassion." },
+  { name:"Améthyste", emoji:"💜", text:"Protège des cauchemars et renforce l'intuition." },
+  { name:"Sauge", emoji:"✨", text:"Purifie les espaces et les énergies." },
+  { name:"Labradorite", emoji:"🔮", text:"Pierre des visions spirituelles." },
+  { name:"Papillon", emoji:"🦋", text:"Transformation et renaissance." },
+  { name:"Serpent", emoji:"🐍", text:"Guérison et transformation intérieure." },
+  { name:"Océan", emoji:"🌊", text:"Émotions profondes et inconscient." },
+  { name:"Bougie", emoji:"🕯️", text:"Lueur d'espoir et guidance spirituelle." }
+];
+    
+    const heures = [
+  { name: "00:00", emoji: "⏰", text: "Heure miroir - Moment de connexion spirituelle intense. Un cycle se ferme, un nouveau commence." },
+  { name: "01:01", emoji: "⏰", text: "Nouveau départ - Pensez à vos objectifs. L'univers vous dit que vos pensées se manifestent rapidement." },
+  { name: "01:10", emoji: "⏰", text: "Opportunité - Un message important arrive. Restez attentif aux synchronicités." },
+  { name: "02:02", emoji: "⏰", text: "Harmonie - Équilibre entre le corps et l'esprit. Vous êtes sur la bonne voie." },
+  { name: "02:20", emoji: "⏰", text: "Protection - Vos anges veillent sur vous. Faites confiance à votre guidance intérieure." },
+  { name: "03:03", emoji: "⏰", text: "Créativité - Exprimez votre magie intérieure. Les maîtres élevés vous soutiennent." },
+  { name: "03:30", emoji: "⏰", text: "Transformation - Un changement positif approche. Lâchez prise sur le superflu." },
+  { name: "04:04", emoji: "⏰", text: "Stabilité - Ancrez vos intentions dans le réel. Construisez sur des bases solides." },
+  { name: "04:40", emoji: "⏰", text: "Guidance - Écoutez votre intuition profonde. Un ange gardien vous envoie un signe." },
+  { name: "05:05", emoji: "⏰", text: "Changement - Une aventure excitante vous attend. Saisissez les opportunités." },
+  { name: "05:50", emoji: "⏰", text: "Libération - Relâchez les peurs. Un poids va disparaître de votre vie." },
+  { name: "10:01", emoji: "⏰", text: "Réflexion - Vous entrez dans une nouvelle phase. Soyez fier de votre parcours." },
+  { name: "10:10", emoji: "⏰", text: "Clarté - Une vérité va émerger. Gardez un état d'esprit positif." },
+  { name: "11:11", emoji: "⏰", text: "Portail - Exaucement rapide. Vos pensées créent votre réalité en ce moment." },
+  { name: "12:12", emoji: "⏰", text: "Harmonie - Alignement parfait entre votre âme et vos actions." },
+  { name: "12:21", emoji: "⏰", text: "Fluidité - Accepte les hauts et les bas avec grâce." },
+  { name: "13:13", emoji: "⏰", text: "Présence - Vivez l'instant. Les archanges vous protègent." },
+  { name: "13:31", emoji: "⏰", text: "Création - Vous êtes un puissant manifesteur." },
+  { name: "14:14", emoji: "⏰", text: "Croissance - Une relation ou un projet évolue bien." },
+  { name: "14:41", emoji: "⏰", text: "Recentrage - Revenez à l'essentiel." },
+  { name: "15:15", emoji: "⏰", text: "Énergie - Bougez ! Une opportunité demande une action rapide." },
+  { name: "15:51", emoji: "⏰", text: "Intensité - Un élan créatif puissant vous traverse." },
+  { name: "16:16", emoji: "⏰", text: "Matérialisation - Vos idées prennent forme concrète." },
+  { name: "17:17", emoji: "⏰", text: "Audace - Parlez votre vérité sans peur." },
+  { name: "18:18", emoji: "⏰", text: "Abondance - L'argent ou l'amour entre en fluidité." },
+  { name: "19:19", emoji: "⏰", text: "Accomplissement - Vous atteignez un sommet personnel." },
+  { name: "20:02", emoji: "⏰", text: "Diplomatie - Écoutez avant de répondre." },
+  { name: "20:20", emoji: "⏰", text: "Confiance - Votre ange vous dit : 'Je suis là'." },
+  { name: "21:12", emoji: "⏰", text: "Évolution - Sortez de votre zone de confort." },
+  { name: "21:21", emoji: "⏰", text: "Vision - Un projet de vie se précise." },
+  { name: "22:22", emoji: "⏰", text: "Maîtrise - Tout est en ordre. Un grand équilibre s'installe." },
+  { name: "23:23", emoji: "⏰", text: "Réalisation - La boucle est bouclée. Prêt pour le renouveau." },
+  { name: "23:32", emoji: "⏰", text: "Synthèse - Fusionnez vos expériences pour avancer." }
+];
+    
+
+const dreamSymbols={
+  "loup":"🐺 Le loup représente l'instinct et l'intuition.",
+  "forêt":"🌲 La forêt symbolise l'inconscient profond.",
+  "lune":"🌕 La lune représente vos émotions cachées.",
+  "eau":"💧 L'eau reflète les émotions intérieures.",
+  "serpent":"🐍 Le serpent symbolise la transformation.",
+  "maison":"🏠 La maison représente le soi intérieur.",
+  "voler":"🕊️ Voler symbolise le désir de liberté.",
+  "mort":"💀 Une fin symbolique annonce un nouveau départ."
+};
+
+const mysticQuotes=[
+  "✨ Votre intuition connaît déjà la réponse.",
+  "🌙 La nuit révèle ce que le jour oublie.",
+  "🔮 Les synchronicités sont des murmures de l'univers.",
+  "🕯️ La magie commence lorsque vous écoutez votre âme."
+];
+
+const ritualTemplates={
+  protection:{
+    items:['Bougie blanche','Sauge','Sel noir'],
+    text:'Tracez un cercle protecteur puis visualisez une lumière dorée autour de vous.'
+  },
+  amour:{
+    items:['Quartz rose','Lavande','Bougie rose'],
+    text:'Méditez sur l’amour que vous souhaitez attirer dans votre vie.'
+  },
+  intuition:{
+    items:['Améthyste','Encens','Bol d’eau'],
+    text:'Fermez les yeux et écoutez les messages de votre intuition.'
+  },
+  abondance:{
+    items:['Cannelle','Laurier','Bougie verte'],
+    text:'Écrivez vos objectifs puis remerciez l’univers pour l’abondance à venir.'
+  }
+};
+
+// =======================
+// OUTILS
+// =======================
+
+function showToast(message){
+  const toast=document.getElementById('toast');
+  toast.innerText=message;
+  toast.classList.add('show');
+
+  setTimeout(()=>{
+    toast.classList.remove('show');
+  },2500);
+}
+
+function randomItem(array){
+  return array[Math.floor(Math.random()*array.length)];
+}
+
+// =======================
+// PHASE LUNAIRE
+// =======================
+
+function calculateMoonPhase(){
+  const now=new Date();
+  const knownNewMoon=new Date('2024-01-11T11:57:00');
+  const lunarCycle=29.53058867;
+
+  const daysSince=(now-knownNewMoon)/(1000*60*60*24);
+  const phase=(daysSince%lunarCycle+lunarCycle)%lunarCycle;
+
+  let moon='';
+
+  if(phase<1.84566) moon='🌑 Nouvelle Lune';
+  else if(phase<5.53699) moon='🌒 Premier Croissant';
+  else if(phase<9.22831) moon='🌓 Premier Quartier';
+  else if(phase<12.91963) moon='🌔 Gibbeuse Croissante';
+  else if(phase<16.61096) moon='🌕 Pleine Lune';
+  else if(phase<20.30228) moon='🌖 Gibbeuse Décroissante';
+  else if(phase<23.99361) moon='🌗 Dernier Quartier';
+  else if(phase<27.68493) moon='🌘 Dernier Croissant';
+  else moon='🌑 Nouvelle Lune';
+
+  const illumination=Math.round(
+    (1-Math.cos((phase/lunarCycle)*2*Math.PI))/2*100
+  );
+
+  return { phase:moon, illumination };
+}
+
+function updateMoonUI(){
+  const moonData=calculateMoonPhase();
+
+  document.getElementById('moonPhase').innerText=moonData.phase;
+  document.getElementById('moonAdvice').innerText=
+    moonAdvices[moonData.phase];
+
+  document.getElementById('moonPercent').innerText=
+    `${moonData.illumination}%`;
+
+  document.getElementById('dailyAdvice').innerHTML=`
+    🌙 Prenez quelques minutes pour méditer aujourd’hui.<br><br>
+    Votre énergie spirituelle évolue avec le cycle lunaire.
+  `;
+
+  document.getElementById('todayMoon').innerHTML=`
+    ${moonData.phase} • ${moonData.illumination}% d’illumination
+  `;
+
+  document.getElementById('moonEnergy').style.width=
+    `${moonData.illumination}%`;
+
+  const circumference=314;
+  const offset=circumference-(moonData.illumination/100)*circumference;
+
+  document.getElementById('progressCircle')
+    .style.strokeDashoffset=offset;
+}
+
+updateMoonUI();
+
+// =======================
+// QUOTE + HEURE
+// =======================
+
+function updateClock(){
+  const now = new Date();
+  const timeStr = now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  const heuresButton = document.querySelector('.tab-btn[data-tab="heures"]');
+  
+  if (heuresButton) {
+    // Garde l'icône et le texte, ajoute l'heure à côté
+    heuresButton.innerHTML = `⏰ ${timeStr}`;
+  }
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+// =======================
+// CITATION MYSTIQUE
+// =======================
+
+const quote=randomItem(mysticQuotes);
+document.getElementById('mysticQuote').innerText=quote;
+
+// =======================
+// TABS
+// =======================
+
+const tabBtns=document.querySelectorAll('.tab-btn');
+const tabContents=document.querySelectorAll('.tab-content');
+
+tabBtns.forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const target=btn.dataset.tab;
+
+    tabBtns.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+
+    tabContents.forEach(tab=>tab.classList.remove('active'));
+    document.getElementById(target).classList.add('active');
+  });
+});
+
+// =======================
+// ORACLE
+// =======================
+
+function drawOracle(){
+  const card=randomItem(oracleDeck);
+
+  document.getElementById('oracleCard').innerHTML=`
+    <div class="oracle-symbol">${card.emoji}</div>
+    <h3>${card.name}</h3>
+    <p style="margin-top:12px;">${card.meaning}</p>
+    <div class="badge">Aura : ${card.aura}</div>
+  `;
+
+  showToast('🔮 Une carte a été révélée');
+}
+
+
+document.getElementById('drawCard')
+  .addEventListener('click',drawOracle);
+
+
+document.getElementById('shuffleDeck')
+  .addEventListener('click',()=>{
+    showToast('🌙 Le destin se réorganise...');
+  });
+
+// =======================
+// RITUELS
+// =======================
+
+
+document.getElementById('generateRitual')
+  .addEventListener('click',()=>{
+
+    const intent=document.getElementById('ritualIntent').value;
+    const element=document.getElementById('ritualElement').value;
+
+    const ritual=ritualTemplates[intent];
+
+    document.getElementById('ritualResult').innerHTML=`
+      <h3>✨ Rituel ${intent}</h3>
+      <p><strong>Élément :</strong> ${element}</p>
+      <p><strong>Ingrédients :</strong> ${ritual.items.join(', ')}</p>
+      <p style="margin-top:14px;">${ritual.text}</p>
+      <div class="small">🌙 Conseil : réalisez ce rituel dans le calme et avec intention.</div>
+    `;
+
+    showToast('✨ Rituel généré');
+  });
+
+// =======================
+// RÊVES
+// =======================
+
+
+document.getElementById('analyzeDream')
+  .addEventListener('click',()=>{
+
+    const text=document.getElementById('dreamInput')
+      .value.toLowerCase();
+
+    const emotion=document.getElementById('dreamEmotion').value;
+
+    let result=`<h3>🔮 Interprétation</h3>`;
+    result+=`<p>Émotion dominante : ${emotion}</p>`;
+
+    let found=[];
+
+    for(const key in dreamSymbols){
+      if(text.includes(key)){
+        found.push(dreamSymbols[key]);
+      }
+    }
+
+    if(found.length){
+      result+=`<div style="margin-top:16px;">`;
+
+      found.forEach(item=>{
+        result+=`<div class="symbol-tag">${item}</div>`;
+      });
+
+      result+=`</div>`;
+    }else{
+      result+=`<p style="margin-top:16px;">Votre rêve semble très personnel et intuitif.</p>`;
+    }
+
+    result+=`<div class="small">🕯️ Prenez quelques minutes pour réfléchir aux émotions ressenties pendant ce rêve.</div>`;
+
+    document.getElementById('dreamResult').innerHTML=result;
+
+    showToast('🌌 Analyse terminée');
+  });
+
+// =======================
+// JOURNAL
+// =======================
+
+let journalEntries=
+  JSON.parse(localStorage.getItem('grimoireJournal') || '[]');
+
+function saveJournal(){
+  localStorage.setItem(
+    'grimoireJournal',
+    JSON.stringify(journalEntries)
+  );
+}
+
+function renderJournal(filter=''){
+
+  const container=document.getElementById('journalEntries');
+  container.innerHTML='';
+
+  const filtered=journalEntries
+    .filter(entry=>
+      entry.title.toLowerCase().includes(filter) ||
+      entry.content.toLowerCase().includes(filter)
+    )
+    .reverse();
+
+  if(!filtered.length){
+    container.innerHTML=`
+      <div class="card">
+        Aucun souvenir magique trouvé.
+      </div>
+    `;
+
+    return;
+  }
+
+  filtered.forEach(entry=>{
+
+    const div=document.createElement('div');
+    div.className='journal-entry';
+
+    div.innerHTML=`
+      <h3>${entry.title}</h3>
+      <p style="margin-top:10px;">${entry.content}</p>
+      <div class="small">${entry.date}</div>
+    `;
+
+    container.appendChild(div);
+  });
+}
+
+renderJournal();
+
+
+document.getElementById('saveEntry')
+  .addEventListener('click',()=>{
+
+    const title=document.getElementById('entryTitle').value.trim();
+    const content=document.getElementById('entryContent').value.trim();
+
+    if(!title || !content){
+      showToast('⚠️ Complétez les champs');
+      return;
+    }
+
+    journalEntries.push({
+      title,
+      content,
+      date:new Date().toLocaleString('fr-FR')
+    });
+
+    saveJournal();
+    renderJournal();
+
+    document.getElementById('entryTitle').value='';
+    document.getElementById('entryContent').value='';
+
+    showToast('📔 Entrée sauvegardée');
+  });
+
+
+document.getElementById('journalSearch')
+  .addEventListener('input',(e)=>{
+    renderJournal(e.target.value.toLowerCase());
+  });
+
+
+document.getElementById('clearJournal')
+  .addEventListener('click',()=>{
+
+    if(confirm('Effacer toutes les entrées ?')){
+      journalEntries=[];
+      saveJournal();
+      renderJournal();
+      showToast('🗑️ Journal effacé');
+    }
+  });
+
+
+document.getElementById('exportJournal')
+  .addEventListener('click',()=>{
+
+    const blob=new Blob(
+      [JSON.stringify(journalEntries,null,2)],
+      { type:'application/json' }
+    );
+
+    const url=URL.createObjectURL(blob);
+
+    const a=document.createElement('a');
+    a.href=url;
+    a.download='grimoire-journal.json';
+    a.click();
+
+    showToast('⬇️ Journal exporté');
+  });
+
+// =======================
+// ENCYCLOPÉDIE
+// =======================
+
+function renderEncyclopedia(filter=''){
+
+  const grid=document.getElementById('encyclopediaGrid');
+  grid.innerHTML='';
+
+  encyclopedia
+    .filter(item=>
+      item.name.toLowerCase().includes(filter) ||
+      item.text.toLowerCase().includes(filter)
+    )
+    .forEach(item=>{
+
+      const div=document.createElement('div');
+      div.className='card';
+
+      div.innerHTML=`
+        <h3>${item.emoji} ${item.name}</h3>
+        <p>${item.text}</p>
+      `;
+
+      grid.appendChild(div);
+    });
+}
+
+renderEncyclopedia();
+
+
+document.getElementById('encyclopediaSearch')
+  .addEventListener('input',(e)=>{
+    renderEncyclopedia(e.target.value.toLowerCase());
+  });
+    
+ // HEURES MAGIQUES
+function renderHeures() {
+  const grid = document.getElementById('HeuresGrid');
+  grid.innerHTML = '';
+
+  heures.forEach(heure => {
+    const div = document.createElement('div');
+    div.className = 'card';
+    
+    div.innerHTML = `
+      <h3>${heure.emoji} ${heure.name}</h3>
+      <p>${heure.text}</p>
+    `;
+    
+    grid.appendChild(div);
+  });
+}
+
+renderHeures();
+
+
+
+</script>
+
+</body>
+</html>
