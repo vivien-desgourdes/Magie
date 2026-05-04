@@ -421,14 +421,12 @@ footer{
 <div id="lune" class="tab-content active">
 
   <div class="panel">
-    <h2>🌕 Énergie Lunaire</h2>
+    <h2>🌕 Énergie Lunaire Universelle</h2>
 
     <div class="grid">
-
       <div class="card">
         <h3 id="moonPhase">Chargement...</h3>
         <p id="moonAdvice"></p>
-
         <div class="energy-wrapper">
           <div class="energy-bar">
             <div class="energy-fill" id="moonEnergy"></div>
@@ -438,7 +436,6 @@ footer{
 
       <div class="card">
         <h3>🌙 Illumination</h3>
-
         <div class="progress-ring">
           <svg width="120" height="120">
             <circle cx="60" cy="60" r="50" stroke="rgba(255,255,255,.1)" stroke-width="10" fill="none"></circle>
@@ -452,7 +449,33 @@ footer{
         <h3>🕯️ Guidance du jour</h3>
         <p id="dailyAdvice"></p>
       </div>
+    </div>
+  </div>
 
+  <!-- ⭐ NOUVEAU : BLOC LUNE PERSONNELLE -->
+  <div class="panel" style="margin-top: 25px;">
+    <h2>🌟 Ta Lune Intérieure</h2>
+
+    <div id="personalMoonBlock">
+      <!-- Si pas encore de date enregistrée -->
+      <div id="askBirthdate">
+        <p>Pour une guidance plus profonde, entre ta date de naissance :</p>
+        <input type="date" id="birthdateInput" style="margin-top: 10px;">
+        <button id="saveBirthdate" style="margin-top: 10px;">📅 Dévoiler ma Lune de naissance</button>
+      </div>
+
+      <!-- Zone résultat (cachée au début) -->
+      <div id="personalMoonResult" style="display: none;">
+        <div class="card" style="background: rgba(212,175,55,.1);">
+          <h3 id="birthMoonPhase">--</h3>
+          <p id="birthMoonDesc"></p>
+          <div class="energy-bar" style="margin-top: 15px;">
+            <div id="birthMoonFill" class="energy-fill" style="width: 0%;"></div>
+          </div>
+          <div id="moonLinkMessage" style="margin-top: 20px; font-style: italic; border-top: 1px solid rgba(255,255,255,.1); padding-top: 15px;"></div>
+          <button id="resetBirthdate" class="secondary" style="margin-top: 15px;">🔄 Changer ma date</button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -1101,7 +1124,125 @@ function renderHeures() {
 
 renderHeures();
 
+// =======================
+// 🌙 LUNE PERSONNELLE (naissance)
+// =======================
 
+function getMoonPhaseAtDate(date) {
+  // Référence : Nouvelle Lune connue
+  const referenceNewMoon = new Date('2024-01-11T11:57:00Z');
+  const lunarCycle = 29.53058867;
+  
+  const diffDays = (date - referenceNewMoon) / (1000 * 60 * 60 * 24);
+  let phaseIndex = diffDays % lunarCycle;
+  if (phaseIndex < 0) phaseIndex += lunarCycle;
+  
+  const illumination = Math.round(
+    (1 - Math.cos((phaseIndex / lunarCycle) * 2 * Math.PI)) / 2 * 100
+  );
+  
+  let phase = '';
+  if (phaseIndex < 1.84566) phase = '🌑 Nouvelle Lune';
+  else if (phaseIndex < 5.53699) phase = '🌒 Premier Croissant';
+  else if (phaseIndex < 9.22831) phase = '🌓 Premier Quartier';
+  else if (phaseIndex < 12.91963) phase = '🌔 Gibbeuse Croissante';
+  else if (phaseIndex < 16.61096) phase = '🌕 Pleine Lune';
+  else if (phaseIndex < 20.30228) phase = '🌖 Gibbeuse Décroissante';
+  else if (phaseIndex < 23.99361) phase = '🌗 Dernier Quartier';
+  else phase = '🌘 Dernier Croissant';
+  
+  return { phase, illumination };
+}
+
+// Descriptions personnalisées pour chaque phase
+const birthMoonMeanings = {
+  '🌑 Nouvelle Lune': 'Tu es née sous le voile des commencements. Tu as un pouvoir discret mais immense : semer des graines invisibles.',
+  '🌒 Premier Croissant': 'Tu avances avec une foi douce. Ta magie grandit silencieusement.',
+  '🌓 Premier Quartier': 'Née dans l’action. Tu n’aimes pas attendre : tu provoques le changement.',
+  '🌔 Gibbeuse Croissante': 'Ton intuition est presque sans faille. Tu ressens les choses avant qu’elles n’arrivent.',
+  '🌕 Pleine Lune': 'Âme lunaire rayonnante. Tu es magnétique, émotive et puissante dans ta vulnérabilité.',
+  '🌖 Gibbeuse Décroissante': 'Tu sais lâcher prise plus facilement que d’autres. Une force discrète.',
+  '🌗 Dernier Quartier': 'La sagesse des cycles t’habite. Tu es la sorcière qui termine proprement ce qu’elle commence.',
+  '🌘 Dernier Croissant': 'Tu préfères l’ombre à la lumière pour te régénérer. Un mystère vivant.'
+};
+
+function getMoonLinkMessage(birthIllum, currentIllum, birthPhase, currentPhase) {
+  const diff = Math.abs(currentIllum - birthIllum);
+  
+  if (birthPhase === currentPhase) {
+    return "🌕✨ Aujourd’hui, la Lune retrouve exactement la phase de ta naissance. C’est un jour de grande reconnexion spirituelle. Parle à ton enfant intérieur.";
+  }
+  
+  if (diff < 10) {
+    return "🌙 La Lune actuelle est très proche de ta Lune de naissance. Tes émotions sont amplifiées. C’est un bon moment pour écrire dans ton journal.";
+  }
+  
+  if (currentIllum > birthIllum) {
+    return "✨ La Lune est plus lumineuse qu’à ta naissance. Une énergie nouvelle t’invite à oser ce que tu n’osais pas avant.";
+  }
+  
+  return "🕯️ La Lune est plus discrète qu’à ta naissance. C’est une période idéale pour l’introspection, les rêves et les rituels silencieux.";
+}
+
+// Charger date de naissance au démarrage
+function loadPersonalMoon() {
+  const savedBirth = localStorage.getItem('witchBirthdate');
+  if (!savedBirth) return;
+  
+  const birthDate = new Date(savedBirth);
+  if (isNaN(birthDate)) return;
+  
+  const birthMoon = getMoonPhaseAtDate(birthDate);
+  const currentMoonData = calculateMoonPhase(); // fonction existante
+  
+  const message = getMoonLinkMessage(
+    birthMoon.illumination,
+    currentMoonData.illumination,
+    birthMoon.phase,
+    currentMoonData.phase
+  );
+  
+  document.getElementById('personalMoonResult').style.display = 'block';
+  document.getElementById('askBirthdate').style.display = 'none';
+  
+  document.getElementById('birthMoonPhase').innerHTML = `${birthMoon.phase}<span style="font-size:0.9rem; margin-left:10px;">${birthMoon.illumination}% d’illumination</span>`;
+  document.getElementById('birthMoonDesc').innerHTML = birthMoonMeanings[birthMoon.phase] || "Ta Lune te guide silencieusement.";
+  document.getElementById('birthMoonFill').style.width = `${birthMoon.illumination}%`;
+  document.getElementById('moonLinkMessage').innerHTML = message;
+}
+
+// Sauvegarder date de naissance
+function saveBirthdate() {
+  const input = document.getElementById('birthdateInput');
+  if (!input.value) {
+    showToast('🌙 Choisis une date de naissance');
+    return;
+  }
+  
+  localStorage.setItem('witchBirthdate', input.value);
+  loadPersonalMoon();
+  showToast('🌟 Ta Lune intérieure est révélée');
+}
+
+// Réinitialiser
+function resetBirthdate() {
+  localStorage.removeItem('witchBirthdate');
+  document.getElementById('personalMoonResult').style.display = 'none';
+  document.getElementById('askBirthdate').style.display = 'block';
+  document.getElementById('birthdateInput').value = '';
+  showToast('🕯️ Date effacée – tu peux en saisir une nouvelle');
+}
+
+// Attacher les événements (à faire après le chargement du DOM)
+document.addEventListener('DOMContentLoaded', () => {
+  const saveBtn = document.getElementById('saveBirthdate');
+  const resetBtn = document.getElementById('resetBirthdate');
+  
+  if (saveBtn) saveBtn.addEventListener('click', saveBirthdate);
+  if (resetBtn) resetBtn.addEventListener('click', resetBirthdate);
+  
+  loadPersonalMoon();
+});
 
 </script>
 
